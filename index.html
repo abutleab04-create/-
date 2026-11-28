@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BFY AI ANALYSIS</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d0b;color:#fff;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:25px 5px}
+.logo{font-size:34px;font-weight:900;color:#20e58a}
+.sub{color:#8b9c93;font-size:12px;letter-spacing:3px}
+.card{background:#111b16;border:1px solid #234b35;border-radius:16px;padding:20px;margin:16px 0}
+h2{font-size:18px;color:#20e58a}
+label{display:block;color:#aabbb1;margin:15px 0 7px}
+input,select{width:100%;padding:14px;background:#080f0b;color:white;border:1px solid #31543e;border-radius:9px;font-size:16px}
+button{width:100%;padding:15px;background:#16d77b;color:#06120b;font-weight:bold;border:0;border-radius:10px;font-size:16px;margin-top:18px}
+.result{text-align:center;padding:22px;background:#09150e;border-radius:12px;margin-top:18px}
+.signal{font-size:30px;font-weight:bold;color:#20e58a}
+.small{font-size:12px;color:#8b9c93;line-height:1.6}
+.status{color:#20e58a}
+footer{text-align:center;color:#728078;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">BFY AI</div>
+<div class="sub">SMART TRADING ANALYSIS</div>
+</header>
+
+<div class="card">
+<h2>◈ Trading Dashboard</h2>
+<p class="small">Analysis Mode: DEMO</p>
+
+<label>Choose Asset</label>
+<select id="asset">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>BTC/USD</option>
+<option>GOLD</option>
+</select>
+
+<label>Timeframe</label>
+<select id="time">
+<option>1 Minute</option>
+<option>5 Minutes</option>
+<option>15 Minutes</option>
+</select>
+
+<label>Market Trend</label>
+<select id="trend">
+<option value="up">Bullish</option>
+<option value="down">Bearish</option>
+<option value="side">Sideways</option>
+</select>
+
+<label>RSI Value (14)</label>
+<input id="rsi" type="number" min="0" max="100" value="50">
+
+<button onclick="analyze()">ANALYZE MARKET</button>
+
+<div class="result">
+<p class="small">ANALYSIS RESULT</p>
+<div class="signal" id="signal">WAIT</div>
+<p id="reason" class="small">Enter market conditions to begin demo analysis.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>◈ System Information</h2>
+<p>Platform: <span class="status">Quotex</span></p>
+<p>Engine: <span class="status">Demo Analysis</span></p>
+<p>Connection: <span class="status">Offline Demo</span></p>
+<p class="small">This prototype does not receive live market data or execute trades.</p>
+</div>
+
+<footer>
+BFY AI ANALYSIS © 2026<br>
+Educational Demo | Trading involves risk
+</footer>
+
+<script>
+function analyze(){
+let trend=document.getElementById('trend').value;
+let rsi=Number(document.getElementById('rsi').value);
+let asset=document.getElementById('asset').value;
+let time=document.getElementById('time').value;
+let signal='WAIT';
+let reason='Conditions are not sufficient for a demo signal.';
+
+if(!Number.isFinite(rsi)||rsi<0||rsi>100){
+alert('Enter a valid RSI between 0 and 100');
+return;
+}
+
+if(trend==='up' && rsi<30){
+signal='CALL';
+reason='Bullish trend with low RSI. Possible rebound setup.';
+}
+else if(trend==='down' && rsi>70){
+signal='PUT';
+reason='Bearish trend with high RSI. Possible pullback setup.';
+}
+else{
+reason='No matching demo setup. Wait for confirmation.';
+}
+
+document.getElementById('signal').textContent=signal;
+document.getElementById('reason').textContent=
+asset+' | '+time+' | '+reason;
+}
+</script>
+</body>
+</html>
+
+HTML
